@@ -7,7 +7,7 @@ authors:
   - given-names: "Linh V. H."
     family-names: "Le"
     orcid: "https://orcid.org/0009-0009-4743-5806"
-abstract: "We prove Conjecture 6.3 of Tang and Zhao (Forum of Mathematics, Sigma 14 (2026), e157): for every odd r ≥ 5 and every s ≥ 2, every balanced r-partite graph G ∈ G_r(n) (n ≥ n_0) with Δ(G) ≤ (r-1)/(2r-4)n - C n^(1-1/s) contains an s-blowup of an independent transversal. As a byproduct, we establish f_r(n, t) = Ω(t^2 n^(r-2)) for all odd r ≥ 5 and 1 ≤ t ≤ Δ_r(n), and in particular f_r(n, 1) = Ω(n^(r-2))."
+abstract: "We prove Conjecture 6.3 of Tang and Zhao (Forum of Mathematics, Sigma 14 (2026), e157): for every odd r ≥ 5 and every s ≥ 2 there is C = C(r, s) such that, for all large n, every r-partite graph with parts of size n and maximum degree at most (r − 1)n/(2r − 4) − C·n^(1 − 1/s) contains an independent set with exactly s vertices in every part. The heart of the argument is a supersaturation statement at the odd threshold: every such graph with maximum degree below (r − 1)n/(2r − 4) has a non-adjacent pair from distinct parts lying in Ω(n^(r − 2)) independent transversals. To prove it we show that in any independent-transversal-free r-partite graph slightly below the threshold, every critical edge lies in Ω(n^(r − 2)) independent transversals of the graph with that edge deleted. This combines the Haxell–Szabó induced matching configurations, a Markov bound on random blob replacements using antisymmetric weights, and three applications of the graph removal lemma. As a consequence, the minimum number of independent transversals at maximum degree k below the threshold is Θ(k²·n^(r − 2)) for 1 ≤ k ≤ n/(2r²); in particular f_r(n, 1) = Θ(n^(r − 2)) for every odd r ≥ 5, answering a question left open by Haxell and Szabó."
 license: "Apache-2.0"
 repository-code: "https://github.com/linh-math-proofs/tang-zhao-2504-03950-c63"
 date-released: "2026-12-11"
@@ -18,6 +18,15 @@ identifiers:
     description: "Zenodo Concept DOI (always resolves to the latest version)"
 keywords:
   - "mathematics"
+  - "Lean 4"
+  - "Mathlib"
+  - "formal verification"
+  - "independent transversals"
+  - "multipartite graphs"
+  - "maximum degree"
+  - "blowups"
+  - "supersaturation"
+  - "graph removal lemma"
 references:
   - type: article
     title: "Number of independent transversals in multipartite graphs"

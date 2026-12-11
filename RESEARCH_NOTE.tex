@@ -1,0 +1,335 @@
+\documentclass[reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{hyperref}
+\hypersetup{
+  pdftitle={Independent transversal blowups below the odd Haxell-Szabo threshold},
+  pdfauthor={Linh V. H. Le},
+  hidelinks
+}
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\N}{\mathbb{N}}
+\DeclareMathOperator{\itc}{it}
+\DeclareMathOperator{\cls}{cl}
+\DeclareMathOperator{\IT}{IT}
+\newcommand{\cross}{e^{\times}}
+
+\title{Independent transversal blowups below the odd Haxell--Szab\'o threshold}
+\author{Linh V. H. Le}
+\address{Unaffiliated, USA}
+\email{vhlinhle@gmail.com}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+We prove Conjecture~6.3 of Tang and Zhao (\emph{Forum Math.\ Sigma} 14 (2026), e157): for every odd $r\ge 5$ and every $s\ge 2$ there is $C=C(r,s)$ such that, for $n$ large, every $r$-partite graph with parts of size $n$ and maximum degree at most $\frac{r-1}{2r-4}n-Cn^{1-1/s}$ contains an independent set with exactly $s$ vertices in every part. The heart of the argument is a supersaturation statement at the odd threshold: every $r$-partite graph with maximum degree below $\frac{r-1}{2r-4}n$ has a non-adjacent cross pair lying in $\Omega(n^{r-2})$ independent transversals. As a consequence, the minimum number $f_r(n,k)$ of independent transversals over such graphs with maximum degree at most $\lceil\frac{r-1}{2r-4}n\rceil-k$ (that is, $k$ below the threshold) is $\Theta(k^2n^{r-2})$ for $1\le k\le n/(2r^2)$; in particular $f_r(n,1)=\Theta(n^{r-2})$ for every odd $r\ge5$, answering a question left open by Haxell and Szab\'o.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+How large can the maximum degree of a multipartite graph be before we lose the ability to pick one non-neighbouring vertex from every part, or $s$ of them? We answer the second question at the odd threshold, which was the remaining open case of a conjecture of Tang and Zhao.
+
+Let $\cG_r(n)$ be the class of $r$-partite graphs with parts $V_1,\dots,V_r$ of size $n$. An \emph{independent transversal} (IT) is an independent set meeting every part in exactly one vertex, and an $IT(s)$ is an independent set meeting every part in exactly $s$ vertices. Let $\Delta_r(n)$ be the largest integer such that every $G\in\cG_r(n)$ with $\Delta(G)<\Delta_r(n)$ has an IT. Going back to Erd\H{o}s~\cite{E1972} and Bollob\'as, Erd\H{o}s and Szemer\'edi~\cite{BES1975}, this threshold was determined by Szab\'o and Tardos~\cite{ST2006} for even $r$ and by Haxell and Szab\'o~\cite{HS2006} for odd $r$ (after Jin~\cite{J1992} for $r\in\{4,5\}$): $\Delta_r(n)=\lceil\frac{r}{2r-2}n\rceil$ for even $r$ and $\Delta_r(n)=\lceil\frac{r-1}{2r-4}n\rceil$ for odd $r\ge3$. Following~\cite{TZ2026}, let $f_r(n,k)$ be the minimum number of ITs over $G\in\cG_r(n)$ with $\Delta(G)\le\Delta_r(n)-k$; thus $f_r(n,1)$ is the minimum number of ITs one degree below the threshold.
+
+For blowups, Di~Braccio and Illingworth~\cite{DI2026} settled the tripartite Zarankiewicz problem of~\cite{BES1975}, showing that $\Delta(G)\le n-C_sn^{1-1/s}$ forces an $IT(s)$ in $\cG_3(n)$; Dai, Liu and Zhang~\cite{DLZ2025} showed that linear slack suffices for all $r$. Tang and Zhao~\cite[Theorem~1.4]{TZ2026} proved the asymptotically tight result $\Delta(G)\le\frac{r}{2r-2}n-C_{r,s}n^{1-1/s}\Rightarrow IT(s)$ for every even $r$, by counting ITs below $\Delta_r(n)$, and conjectured the odd analogue. Their stability step uses graph removal to pass to a critical IT-free graph $G'$ with parts of size $n'\approx n$, and needs $\Delta(G')<\min\{\frac{3r}{6r-7},\frac{r-1}{2r-4}\}n'$: in that range critical graphs are unions of $r-1$ vertex-disjoint complete bipartite graphs (Haxell and Szab\'o~\cite[Lemma~3.7]{HS2006}, valid below $\frac{3r}{6r-7}n$ by~\cite[Lemma~3.5]{TZ2026}). For even $r$ the degree $\frac{r}{2r-2}n$ sits strictly below both bounds. At the odd threshold this breaks for every odd $r\ge5$. Removal costs an additive $\gamma n$ in degree, which pushes $\Delta(G')$ above $\frac{r-1}{2r-4}n'$. There, IT-free graphs exist whose critical subgraphs live on only $r-1$ classes (for instance an extremal graph for $r-1$ parts plus an isolated part), rather than being $r-1$ complete bipartite components. For $r=5$ and $r=7$ the degree also crosses $\frac{3r}{6r-7}n'$, since $\frac{r-1}{2r-4}$ exceeds $\frac{3r}{6r-7}$ at $r=5$ ($\frac23>\frac{15}{23}$) and equals it at $r=7$ (both are $\frac35$). For odd $r\ge9$ we have $\frac{r-1}{2r-4}<\frac{3r}{6r-7}$, so the classification is available, but it still does not settle the problem: the obstruction is crossing the exact IT threshold itself, not the range of the classification. We prove the conjecture, and we also determine the order of magnitude of the number of independent transversals just below the odd threshold.
+
+\begin{theorem}[{Tang--Zhao~\cite[Conjecture~6.3]{TZ2026}}]\label{thm:main}
+For every odd $r\ge5$ and every integer $s\ge2$ there exist $C=C(r,s)>0$ and $n_0=n_0(r,s)$ such that every $G\in\cG_r(n)$ with $n\ge n_0$ and
+\[
+\Delta(G)\le\frac{r-1}{2r-4}\,n-Cn^{1-1/s}
+\]
+contains an $IT(s)$.
+\end{theorem}
+
+The case $C=0$ already fails unconditionally: when $(2r-4)\mid n$, the Szab\'o--Tardos extremal graph~\cite{ST2006} on $r-1$ parts together with an isolated part has maximum degree $\frac{r-1}{2r-4}n$ and no IT. Adding an isolated part to the even-$r$ constructions of~\cite[Proposition~2.4]{TZ2026} shows that the exponent $1-1/s$ is tight as well, assuming the standard lower bound $\Omega(n^{2-1/s})$ for the Zarankiewicz number, as noted in~\cite[Section~6]{TZ2026}. Throughout, $r=2t+1\ge5$ is odd and
+\[
+D:=\frac{r-1}{2r-4}=\frac{t}{2t-1}\in\Bigl(\tfrac12,\tfrac23\Bigr].
+\]
+For a non-adjacent pair $e=\{x,y\}$ in distinct parts (a \emph{cross pair}), $\itc_G(e)$ denotes the number of ITs of $G$ containing $x$ and $y$. Theorem~\ref{thm:main} follows from a local supersaturation phenomenon that switches on at $r=5$; it fails at $r=3$, where $f_3(n,1)=4$~\cite{BES1975}.
+
+\begin{theorem}\label{thm:pp}
+For every odd $r\ge5$ there exist $c=c(r)>0$ and $n_0=n_0(r)$ such that every $G\in\cG_r(n)$ with $n\ge n_0$ and $\Delta(G)<Dn$ has a cross pair $e$ with $\itc_G(e)\ge cn^{r-2}$.
+\end{theorem}
+
+Haxell and Szab\'o~\cite[Section~5]{HS2006} remarked that for odd $r$ both $f_r(n,1)=\Theta(1)$ and polynomial growth seemed possible; see also~\cite[Section~6]{TZ2026}. Theorem~\ref{thm:pp} decides this.
+
+\begin{corollary}\label{cor:fr}
+For every odd $r\ge5$ there exist $c''=c''(r)>0$ and $n_1=n_1(r)$ such that $f_r(n,k)\ge c''k^2n^{r-2}$ for all $n\ge n_1$ and all integers $1\le k\le\Delta_r(n)$. Conversely, $f_r(n,k)\le(r-2)^2k^2n^{r-2}$ for all $k\ge1$ and $n\ge2r^2k$. In particular $f_r(n,1)=\Theta(n^{r-2})$.
+\end{corollary}
+
+\subsection*{Roadmap}
+Section~\ref{sec:red} shows, for any $D$, that popular pairs below $Dn$ imply $\Omega(\tau^2n^{r-2})$ ITs at degree $Dn-\tau$ and an $IT(s)$ once $\tau\ge Cn^{1-1/s}$: add all popular pairs as edges, and if no class has many vertices of large popular degree, the enlarged graph still sits below $Dn$ and has a new popular pair, which is absurd; many popular pairs then feed K\H{o}v\'ari--S\'os--Tur\'an. Section~\ref{sec:crit} contains the new structural input (Theorem~\ref{thm:crit}): in an IT-free $r$-partite graph slightly below $(D+\gamma)n$, \emph{every} critical edge lies in $\Omega(n^{r-2})$ ITs of $H-e$. This uses the Haxell--Szab\'o feasible-pair machinery to place $e$ in an induced matching configuration, and then a Markov argument on random blob replacements, made to work at the exact threshold by an antisymmetric choice of weights. Section~\ref{sec:proofs} converts Theorem~\ref{thm:crit} into Theorem~\ref{thm:pp} via three applications of the graph removal lemma, and proves Corollary~\ref{cor:fr}.
+
+\section{Induced matching configurations}\label{sec:prelim}
+
+For an $r$-partite graph $H$ on $W=W_1\sqcup\dots\sqcup W_r$ and $v\in W$, let $\cls(v)$ be the index of its part; for $S\subseteq[r]$ let $W_S=\bigsqcup_{i\in S}W_i$, and write $N_H(u,X)=N_H(u)\cap X$. A \emph{partial independent transversal} (PIT) on $A\subseteq[r]$ is an independent set with one vertex in each $W_i$, $i\in A$, and none elsewhere. Following~\cite{HS2006}, an \emph{induced matching configuration} (IMC) on $S\subseteq[r]$ is a set $I\subseteq W_S$ such that $H[I]$ is a perfect matching with $|S|-1$ edges and contracting each $I\cap W_i$ to a point turns $H[I]$ into a tree $G_I$ on $S$. It is \emph{all-class} if $S=[r]$. Removing a matching edge $vw$ of $I$ splits $G_I$ into subtrees $\cC_v(I)\ni\cls(v)$ and $\cC_w(I)\ni\cls(w)$, and the remaining matching edges form IMCs on these two class sets.
+
+We use the following results; we state them in our notation.
+
+\smallskip\noindent\textbf{Threshold theorem} (Jin~\cite{J1992} for $r=5$; Haxell--Szab\'o~\cite{HS2006} for all odd $r$). If $r\ge3$ is odd and $G\in\cG_r(n)$ has $\Delta(G)<\lceil Dn\rceil$, then $G$ has an IT.
+
+\smallskip\noindent\textbf{Removal lemma} (Ruzsa--Szemer\'edi~\cite{RS1978}, Erd\H{o}s--Frankl--R\"odl~\cite{EFR1986}, F\"uredi~\cite{F1995}). For $\ell\ge2$ and $\mu>0$ there are $\zeta(\ell,\mu)>0$ and $N(\ell,\mu)$ such that every graph on $N\ge N(\ell,\mu)$ vertices with at most $\zeta N^\ell$ copies of $K_\ell$ can be made $K_\ell$-free by deleting at most $\mu N^2$ edges.
+
+\smallskip\noindent\textbf{Rooting} (Haxell--Szab\'o~\cite[Lemma~2.1]{HS2006}). If $I$ is an IMC on $S$ and $q\in S$, rooting $G_I$ at $q$ and taking from every matching edge its endpoint farther from $q$ gives a PIT $T^I_q\subseteq I$ on $S\setminus\{q\}$. Hence an all-class IMC in an IT-free graph dominates $W$.
+
+\smallskip\noindent\textbf{Feasible pairs} (Haxell--Szab\'o~\cite[Theorem~2.2 and Lemma~3.6]{HS2006}). Let $H$ be IT-free with nonempty parts (of arbitrary sizes) and let $e=v_1w_1$ be a \emph{critical} edge, i.e.\ $H-e$ has an IT. Starting from the feasible pair $(\{v_1,w_1\},U\setminus\{v_1\})$, where $U$ is an IT of $H-e$, the Haxell--Szab\'o procedure produces $I\ni v_1,w_1$ on an active class set $S$, $|S|\ge2$, such that $I$ dominates $W_S$, $H[I]$ is a disjoint union of stars whose contraction is a tree on $S$, and $|I|\le2|S|-2$, with equality if and only if $I$ is an IMC on $S$ having $e$ as a matching edge.
+
+\smallskip
+For an all-class IMC $I_0$ and $u\in I_0$, the \emph{blob} of $u$ is $A_u(I_0)=\{y\in W: N_H(y)\cap I_0=\{u\}\}$. The next lemma is essentially~\cite[Lemma~3.3]{HS2006}; we record the short proof because we need it for parts of unequal size.
+
+\begin{lemma}\label{lem:blob}
+Let $H$ be IT-free with arbitrary part sizes and $I_0=\{v_i,w_i:i\in[r-1]\}$ an all-class IMC with matching edges $v_iw_i$.
+\begin{enumerate}
+\item[(i)] Every $a\in A_{v_i}(I_0)$ has $\cls(a)\in\cC_{w_i}(I_0)$, every $b\in A_{w_i}(I_0)$ has $\cls(b)\in\cC_{v_i}(I_0)$, and $H[A_{v_i}(I_0),A_{w_i}(I_0)]$ is complete bipartite.
+\item[(ii)] If $R\subseteq[r-1]$ and $a_i\in A_{v_i}(I_0)$, $b_i\in A_{w_i}(I_0)$ $(i\in R)$ span no edges between distinct pairs $\{a_i,b_i\}$, then replacing $v_i,w_i$ by $a_i,b_i$ for all $i\in R$ gives an all-class IMC.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) If $a\in A_{v_i}$ had $\cls(a)\in\cC_{v_i}$, root the IMC on $\cC_{v_i}$ at $\cls(a)$ and the IMC on $\cC_{w_i}$ at $\cls(w_i)$; the two PITs together with $a$ and $w_i$ form an IT, since $a$ and $w_i$ see only $v_i$ in $I_0$. Symmetrically for $b$. If $a\in A_{v_i}$, $b\in A_{w_i}$ were non-adjacent, rooting at $\cls(b)$ and $\cls(a)$ and adding $a,b$ gives an IT. (ii) Perform the replacements one at a time. Since there are no edges between distinct pairs, $a_j$ and $b_j$ remain in the blobs of $v_j$, $w_j$ for the current IMC, so by (i) $a_jb_j$ is an edge joining the two subtrees obtained by deleting $v_jw_j$.
+\end{proof}
+
+\section{Popular pairs give blowups}\label{sec:red}
+
+\begin{theorem}\label{thm:red}
+Let $r\ge3$, $s\ge2$, $D>0$, and suppose that for some $c>0$ and $n_0$, every $G\in\cG_r(n)$ with $n\ge n_0$ and $\Delta(G)<Dn$ has a cross pair $e$ with $\itc_G(e)\ge cn^{r-2}$. Put $c'=c(3/4)^{r-2}$.
+\begin{enumerate}
+\item[(1)] If $n\ge\frac43n_0$, $0<\tau\le Dn$ and $G\in\cG_r(n)$ has $\Delta(G)\le Dn-\tau$, then $G$ has more than $\frac{c'}{8D(r-1)^2}\tau^2n^{r-2}$ ITs.
+\item[(2)] There are $C$ and $n_1$ such that every $G\in\cG_r(n)$ with $n\ge n_1$ and $\Delta(G)\le Dn-Cn^{1-1/s}$ contains an $IT(s)$.
+\end{enumerate}
+\end{theorem}
+
+Our proof is a pigeonhole argument followed by a K\H{o}v\'ari--S\'os--Tur\'an count; we use the standard $k$-partite supersaturation that goes back to Erd\H{o}s~\cite{E1964}: for $k,s\ge1$ and $\alpha\in(0,1]$ there are $c_1(k,s,\alpha)>0$ and $N_0(k,s,\alpha)$ such that every $\cH\subseteq W_1\times\dots\times W_k$ with $|W_i|=n\ge N_0$ and $|\cH|\ge\alpha n^k$ contains at least $c_1n^{ks}$ tuples $(S_1,\dots,S_k)$ of $s$-sets with $S_1\times\dots\times S_k\subseteq\cH$. (Induct on $k$: at least $\frac\alpha2n$ vertices $v\in W_k$ have links of density $\ge\frac\alpha2$, each link contains $c_1(k-1,s,\frac\alpha2)n^{(k-1)s}$ complete tuples, and Jensen's inequality applied to $x\mapsto\binom xs$ over these tuples gives the claim.)
+
+\begin{proof}
+Let $P$ be the set of cross pairs $e$ of $G$ with $\itc_G(e)\ge c'n^{r-2}$, and $X=\{v:\deg_P(v)\ge\tau/2\}$.
+
+\emph{Some part has $|X\cap V_i|>\tau/(4D)$.} Otherwise let $k=\lfloor\tau/(4D)\rfloor\le n/4$, choose $k$-sets $Y_i\subseteq V_i$ containing $X\cap V_i$, and let $G_1=G[V^1]+P[V^1]$ where $V^1=V\setminus\bigcup Y_i$. Then $G_1\in\cG_r(n-k)$, $n-k\ge\frac34n\ge n_0$, and every vertex of $V^1$ has
+$\deg_{G_1}\le Dn-\tau+\tau/2<Dn-Dk$, using $Dk\le\tau/4$. By hypothesis $G_1$ has a cross pair $e$ with $\itc_{G_1}(e)\ge c(n-k)^{r-2}\ge c'n^{r-2}$. Since $G[V^1]\subseteq G_1$, $e$ is a cross pair of $G$ and every IT of $G_1$ is an IT of $G$, so $e\in P[V^1]\subseteq E(G_1)$, a contradiction.
+
+Fix such $i$. By pigeonhole there are $j\ne i$ and $X'\subseteq X\cap V_i$ with $m:=|X'|>\frac{\tau}{4D(r-1)}$ such that every $v\in X'$ has at least $\frac{\tau}{2(r-1)}$ $P$-neighbours in $V_j$. Let $P'=P\cap(X'\times V_j)$, so $|P'|\ge\frac{m\tau}{2(r-1)}>\frac{\tau^2}{8D(r-1)^2}$.
+
+(1) Each IT contains exactly one pair from $V_i\times V_j$, so $G$ has at least $|P'|\,c'n^{r-2}$ ITs.
+
+(2) Let $c_1=c_1(r-2,s,c')$, $N_0=N_0(r-2,s,c')$,
+\[
+C=\max\Bigl\{\frac{4(r-1)(s-1)^{1/s}}{c_1},\ \Bigl(\frac{16D(r-1)^2(s-1)}{c_1}\Bigr)^{1/2}\Bigr\},
+\]
+$n_1=\max\{\lceil\frac43n_0\rceil,N_0,\lceil(C/D)^s\rceil+1\}$ and $\tau=Cn^{1-1/s}\le Dn$. For $e=(x,y)\in P'$ the link $\cL(e)\subseteq\prod_{\ell\ne i,j}V_\ell$ of transversals completing $e$ to an IT has size at least $c'n^{r-2}$, so contains $c_1n^{(r-2)s}$ complete $s$-tuples. As there are at most $n^{(r-2)s}$ tuples, some $\rho^*=(S_\ell)_{\ell\ne i,j}$ is complete in $\cL(e)$ for all $e$ in a set $P^*\subseteq P'$ with $|P^*|\ge c_1|P'|$.
+
+If the bipartite graph $P^*\subseteq X'\times V_j$ contained no $K_{s,s}$, the K\H{o}v\'ari--S\'os--Tur\'an count~\cite{KST1954} of $s$-stars centred in $V_j$ would give $|P^*|\le(s-1)^{1/s}mn^{1-1/s}+(s-1)n$. But $\frac12|P^*|\ge\frac{c_1m\tau}{4(r-1)}\ge(s-1)^{1/s}mn^{1-1/s}$ and $\frac12|P^*|>\frac{c_1\tau^2}{16D(r-1)^2}\ge(s-1)n$ by the choice of $C$ (using $\tau^2\ge C^2n$ as $s\ge2$). So $P^*$ contains a $K_{s,s}$ with sides $S_i\subseteq V_i$, $S_j\subseteq V_j$, and $S_i\cup S_j\cup\bigcup_{\ell\ne i,j}S_\ell$ is an $IT(s)$: any two of its vertices in distinct parts lie in a common IT $\{x,y\}\cup\sigma$ with $(x,y)\in S_i\times S_j$ and $\sigma\in\prod_\ell S_\ell$.
+\end{proof}
+
+\section{Critical-edge supersaturation below the odd threshold}\label{sec:crit}
+
+\begin{theorem}\label{thm:crit}
+Let $r=2t+1\ge5$, $\gamma=\frac{1}{1000r^3}$, $n\ge4/\gamma$, and let $H$ be an IT-free $r$-partite graph on $W_1\sqcup\dots\sqcup W_r$ with $(1-\gamma)n\le|W_i|\le n$ and $\Delta(H)<(D+\gamma)n$. Then every critical edge $e$ of $H$ satisfies
+\[
+\itc_{H-e}(e)\ge c_0n^{r-2},\qquad c_0=c_0(r)=\frac{1}{8\cdot4^{2r-4}}.
+\]
+\end{theorem}
+
+The feasible-pair theorem puts $e$ into an IMC on $r-1$ or $r$ classes (see the end of this section). We treat all-class IMCs first; in the $(r-1)$-class case we either reduce to it or show that the configuration is rigid, and in both cases we count independent transversals by random replacement.
+
+\begin{lemma}\label{lem:all}
+Under the hypotheses of Theorem~\ref{thm:crit}, if $e=v_1w_1$ is a matching edge of an all-class IMC $I_0=\{v_i,w_i:i\in[2t]\}$, then $\itc_{H-e}(e)\ge c_0n^{r-2}$.
+\end{lemma}
+
+\begin{proof}
+Let $\Delta=\Delta(H)$, $A_u=A_u(I_0)$, and let $M=W\setminus\bigsqcup_{u\in I_0}A_u$; by rooting, every $y\in M$ has at least two neighbours in $I_0$. Define the normalised deficits $\sigma_u=1-|A_u|/\Delta\ge0$ and $x_u=1-\sigma_u$. Since $A_u$ and $N_H(u,M)$ are disjoint subsets of $N_H(u)$, $|N_H(u,M)|\le\Delta\sigma_u$.
+
+\emph{Deficit and blob bounds.} Double counting gives $2|M|\le\Delta\sum_u\sigma_u$, hence $|W|=|M|+\Delta\sum_u x_u\le4t\Delta-\frac\Delta2\sum_u\sigma_u$. With $|W|\ge(2t+1)(1-\gamma)n$ and $\Delta<(D+\gamma)n$,
+\[
+\sum_{u\in I_0}\sigma_u\le8t-\frac{2|W|}{\Delta}<\frac{2+(24t^2-8t-2)\gamma}{t+(2t-1)\gamma}<\frac2t+24t\gamma\le1+12r\gamma .
+\]
+Moreover, for any $u^*\in I_0$, each $y\in M$ has a neighbour in $I_0\setminus\{u^*\}$, so $|M|+\sum_{u\ne u^*}|A_u|\le(4t-1)\Delta$ and
+\[
+|A_{u^*}|\ge|W|-(4t-1)\Delta>\Bigl(\frac{t-1}{2t-1}-6t\gamma\Bigr)n\ge\frac n4 .
+\]
+These two bounds work uniformly for all odd $r\ge5$, including $r=5$, without any classification of critical graphs.
+
+\emph{Random replacement.} Let $J=I_0\setminus\{v_1,w_1\}$, let $\bar u$ be the partner of $u\in J$, and $S=\sum_{u\in J}\sigma_u\le1+12r\gamma\le1.00048$. Choose $a_i\in A_{v_i}$, $b_i\in A_{w_i}$ ($2\le i\le 2t$) independently and uniformly, and let $\cross$ be the number of edges between distinct pairs $\{a_i,b_i\}$. For non-partners $u,v\in J$ put $e_{uv}=e_H(A_u,A_v)/\Delta^2$, so that $\E[\cross]=\sum_{\{u,v\}}e_{uv}/(x_ux_v)$. By Lemma~\ref{lem:blob}(i), each $y\in A_u$ is joined to all of $A_{\bar u}$, so it has at most $\Delta-|A_{\bar u}|=\Delta\sigma_{\bar u}$ neighbours in the other blobs; summing over $y\in A_u$,
+\begin{equation}\label{eq:rowsum}
+\sum_{v\in J\setminus\{u,\bar u\}}e_{uv}\le x_u\sigma_{\bar u}.
+\end{equation}
+To use~\eqref{eq:rowsum} we must split $1/(x_ux_v)$ between $u$ and $v$. Splitting evenly loses a constant factor exactly when the deficits are lopsided, and the slack at the threshold is too small for that. Weights that shift mass toward the vertex whose partner is the more deficient avoid the loss:
+\[
+w_u:=1+\tfrac12(\sigma_u-\sigma_{\bar u})\ \ge1-\tfrac S2>0 .
+\]
+For non-partners $u,v$ the four vertices $u,\bar u,v,\bar v$ are distinct, and expanding gives
+\[
+w_ux_v+w_vx_u=2-\tfrac12(\sigma_u+\sigma_v+\sigma_{\bar u}+\sigma_{\bar v})-\sigma_u\sigma_v+\tfrac12(\sigma_v\sigma_{\bar u}+\sigma_u\sigma_{\bar v})\ge2-\tfrac S2-\tfrac{S^2}4>\tfrac65 ,
+\]
+so $\frac1{x_ux_v}\le\frac56\bigl(\frac{w_u}{x_u}+\frac{w_v}{x_v}\bigr)$. Together with~\eqref{eq:rowsum} and the partner identity $w_v\sigma_w+w_w\sigma_v=\sigma_v+\sigma_w-\frac12(\sigma_v-\sigma_w)^2$ for $\{v,w\}=\{v_i,w_i\}$,
+\[
+\E[\cross]\le\frac56\sum_{u\in J}\frac{w_u}{x_u}\sum_{v\ne u,\bar u}e_{uv}\le\frac56\sum_{u\in J}w_u\sigma_{\bar u}\le\frac56S<\frac78 .
+\]
+
+\emph{Counting.} By Markov's inequality, $\cross=0$ with probability greater than $\frac18$, so, as $|A_u|\ge n/4$, at least $\frac18(n/4)^{4t-2}=c_0n^{2r-4}$ tuples have $\cross=0$. For such a tuple, $I'=\{v_1,w_1\}\cup\{a_i,b_i\}_{i\ge2}$ is an all-class IMC by Lemma~\ref{lem:blob}(ii). Rooting the two IMCs of $I'\setminus\{v_1,w_1\}$ at $\cls(v_1)$ and $\cls(w_1)$ picks one vertex from each pair $\{a_i,b_i\}$; together with $v_1,w_1$ these form an IT of $H-e$, since blob vertices of $J$ have no neighbours in $\{v_1,w_1\}$ and $\cross=0$. The blobs are disjoint, so an IT determines the chosen vertex of each pair, and at most $n^{2t-1}=n^{r-2}$ tuples give the same IT. Hence $\itc_{H-e}(e)\ge c_0n^{r-2}$.
+\end{proof}
+
+\begin{lemma}\label{lem:rm1}
+Under the hypotheses of Theorem~\ref{thm:crit}, if $e$ is a matching edge of an IMC $I$ on $S=[r]\setminus\{q\}$ that dominates $W_S$, then $\itc_{H-e}(e)\ge c_0n^{r-2}$.
+\end{lemma}
+
+\begin{proof}
+Write $I=\{v_j,w_j:j\in[r-2]\}$ with $e=v_1w_1$, put $C_1=3r-5$, and for an IMC $\tilde I$ on $S$ let $A^S_u(\tilde I)=\{y\in W_S:N_H(y)\cap\tilde I=\{u\}\}$.
+
+\emph{Tightness.} Let $M_S=W_S\setminus\bigsqcup_{u\in I}A^S_u(I)$. Since $I$ dominates $W_S$, $\sum_{u\in I}\deg_H(u,W_S)\ge|W_S|+|M_S|$. Using $|I|=2r-4$, $(2r-4)D=r-1$ and $|W_S|\ge(r-1)(1-\gamma)n$,
+\[
+|M_S|+\sum_{u\in I}\deg_H(u,W_q)+\sum_{u\in I}\bigl((D+\gamma)n-\deg_H(u)\bigr)\le(2r-4)(D+\gamma)n-|W_S|\le C_1\gamma n .
+\]
+As $N_H(u)\setminus A^S_u(I)\subseteq W_q\cup M_S$, every $u\in I$ has $\deg_H(u,W_q)\le C_1\gamma n$ and $|A^S_u(I)|\ge(D-C_1\gamma)n\ge n/2$.
+
+\emph{Far-side placement.} Let $\tilde I$ be an IMC on $S$ all of whose vertices have at most $(C_1+1)\gamma n$ neighbours in $W_q$, and $uv$ a matching edge of $\tilde I$. Then every $a\in A^S_u(\tilde I)$ has $\cls(a)\in\cC_v(\tilde I)$. Otherwise, rooting as in Lemma~\ref{lem:blob}(i) gives a PIT $T'\cup\{a\}$ on $S$ with $T'\subseteq\tilde I\setminus\{u\}$, $|T'|=r-2$. This PIT has at most $(D+\gamma)n+(r-2)(C_1+1)\gamma n<(1-\gamma)n\le|W_q|$ neighbours in $W_q$ (as $1-D\ge\frac13>3r^2\gamma$), so it extends to an IT, which is impossible.
+
+\emph{Case A: for some $j\ge2$ there are non-adjacent $h\in A^S_{v_j}(I)$, $b\in A^S_{w_j}(I)$.} The idea is that such a ``hole'' can be bridged through the missing class $q$, producing an all-class IMC that still contains $e$. Let $I_{\mathrm{rest}}=I\setminus\{v_j,w_j\}\ni v_1,w_1$. By far-side placement, $\cls(h)\in\cC_{w_j}(I)$ and $\cls(b)\in\cC_{v_j}(I)$, so rooting the two IMCs of $I_{\mathrm{rest}}$ at $\cls(b)$ and $\cls(h)$ gives a PIT $T''\cup\{h,b\}$ on $S$, which must dominate $W_q$. Let $W'_q=W_q\setminus N_H(I_{\mathrm{rest}})$, so $|W'_q|\ge(1-\gamma)n-(2r-6)C_1\gamma n$ and $W'_q\subseteq N_H(h)\cup N_H(b)$. Since $\deg_H(b)<(D+\gamma)n$,
+\[
+|N_H(h,W'_q)\setminus N_H(b)|\ge|W'_q|-\deg_H(b)>\bigl(\tfrac13-6r^2\gamma\bigr)n>0 ,
+\]
+and symmetrically. Choose $z_1\in N_H(h,W'_q)\setminus N_H(b)$ and $z_2\in N_H(b,W'_q)\setminus N_H(h)$. Then $I_0=I_{\mathrm{rest}}\cup\{h,z_1,b,z_2\}$ induces a perfect matching: the new edges are $hz_1$ and $bz_2$, the vertices $h,b$ see only $v_j,w_j$ in $I$, and $z_1,z_2\in W'_q$ see nothing in $I_{\mathrm{rest}}$. In $G_{I_0}$ the edges $\cls(h)q$ and $\cls(b)q$ join the subtrees on $\cC_{w_j}(I)$ and $\cC_{v_j}(I)$ through $q$. So $I_0$ is an all-class IMC containing $e$, and Lemma~\ref{lem:all} applies.
+
+\emph{Case B: $H[A^S_{v_k}(I),A^S_{w_k}(I)]$ is complete bipartite for every $k\ge2$.} Then every blob vertex has more than $(D-C_1\gamma)n$ neighbours in its partner blob, hence fewer than $(C_1+1)\gamma n$ other neighbours. Choose $a_k\in A^S_{v_k}(I)$, $b_k\in A^S_{w_k}(I)$ ($2\le k\le r-2$) uniformly and independently. Since blobs have size at least $n/2$, each of the $2r-6$ sampled vertices has expected degree at most $2(C_1+1)\gamma$ into the other pairs, so the expected number of edges between distinct pairs is at most $2(r-3)(C_1+1)\gamma<6r^2\gamma<\frac12$. Thus at least $\frac12(n/2)^{2r-6}$ tuples span no such edge. For each, replacing the pairs one at a time keeps an IMC on $S$ by far-side placement (all vertices involved have at most $(C_1+1)\gamma n$ neighbours in $W_q$, and $a_kb_k\in E(H)$). Rooting at $\cls(v_1)$ and $\cls(w_1)$ as before gives a PIT on $S$ through $v_1,w_1$ that is independent in $H-e$. Its $r-1$ vertices have at most $(r-1)(C_1+1)\gamma n$ neighbours in $W_q$, leaving at least $n/2$ choices of $z\in W_q$ completing an IT of $H-e$. Each IT arises from at most $n^{r-3}$ pairs (tuple, $z$), so
+\[
+\itc_{H-e}(e)\ge\frac{\frac12(n/2)^{2r-6}\cdot\frac n2}{n^{r-3}}=4^{-(r-2)}n^{r-2}>c_0n^{r-2}.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:crit}]
+Apply the feasible-pair theorem to $(H,e)$ to get $I\ni v_1,w_1$ on $S$ dominating $W_S$ with $|I|\le2|S|-2$. Then
+\[
+|S|(1-\gamma)n\le|W_S|\le|I|\,\Delta(H)<|I|(D+\gamma)n .
+\]
+If $2\le|S|\le r-2$, then $\frac{|S|}{2|S|-2}\ge\frac{r-2}{2r-6}=D+\frac1{2(r-2)(r-3)}$, so $|S|(1-\gamma)-(2|S|-2)(D+\gamma)\ge(2|S|-2)\bigl(\frac{1}{2(r-2)(r-3)}-2\gamma\bigr)>0$, a contradiction. If $|S|=r-1$ and $|I|\le2r-5$, then $(2r-5)(D+\gamma)=r-1-D+(2r-5)\gamma<(r-1)(1-\gamma)$; if $|S|=r$ and $|I|\le2r-3$, then $(2r-3)(D+\gamma)=r-(1-D)+(2r-3)\gamma<r(1-\gamma)$. Hence $|I|=2|S|-2$ with $|S|\in\{r-1,r\}$, so $I$ is an IMC with matching edge $e$, and Lemma~\ref{lem:rm1} or Lemma~\ref{lem:all} finishes the proof.
+\end{proof}
+
+\section{Proofs of the main results}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pp}]
+Let $\gamma$ and $c_0$ be as in Theorem~\ref{thm:crit}, $\mu=\gamma^2/(4r^2)$, $\zeta_0=\zeta(r,\mu)$, $\zeta_1=\zeta(r-1,\mu)$, $c=\min\{\zeta_0/r^2,\zeta_1/r^2,c_0\}$ and $n_0=\max\{N(r,\mu),N(r-1,\mu),\lceil4/\gamma\rceil\}$. Suppose $G\in\cG_r(n)$, $n\ge n_0$, has $\Delta(G)<Dn$ and $\itc_G(e)<cn^{r-2}$ for every cross pair $e$. Theorem~\ref{thm:crit} immediately gives the following.
+
+\begin{claim}\label{cl:clean}
+Let $W=\bigsqcup W_i$ with $W_i\subseteq V_i$ and $(1-\gamma)n\le|W_i|\le n$, and let $E_{\mathrm{add}}$ be a set of cross pairs of $G$ inside $W$ with maximum degree at most $\gamma n$. If $G[W]+E_{\mathrm{add}}$ is IT-free, then so is $G[W]$.
+\end{claim}
+
+\begin{proof}
+Take a minimal $E'\subseteq E_{\mathrm{add}}$ with $H=G[W]+E'$ IT-free. If $e\in E'$, then $e$ is critical in $H$, and $\Delta(H)<(D+\gamma)n$, so $\itc_G(e)\ge\itc_{H-e}(e)\ge c_0n^{r-2}\ge cn^{r-2}$ because ITs of $H-e$ are ITs of $G$. This is a contradiction, so $E'=\emptyset$.
+\end{proof}
+
+We now apply Claim~\ref{cl:clean} three times, each time growing the set on which we know $G$ is IT-free.
+
+\emph{Stage 1.} Every IT of $G$ contains one cross pair from $V_1\times V_2$, so $G$ has fewer than $cn^r\le\zeta_0(rn)^r$ ITs, i.e.\ copies of $K_r$ in the $r$-partite complement $\tilde G$. By the removal lemma there is a set $E_1$ of at most $\mu(rn)^2=\frac{\gamma^2}4n^2$ cross pairs with $G+E_1$ IT-free. Let $\mathrm{Bad}=\{v:\deg_{E_1}(v)>\gamma n\}$; then $|\mathrm{Bad}|<\frac\gamma2n$, and Claim~\ref{cl:clean} applied to $U=V\setminus\mathrm{Bad}$ and $E_1[U]$ shows that $G[U]$ is IT-free.
+
+\emph{Stage 2.} Fix $u\in\mathrm{Bad}\cap V_i$ and let $G_u=G\bigl[\bigsqcup_{j\ne i}(U\cap V_j)\setminus N_G(u)\bigr]$. ITs of $G_u$ are exactly the transversals in $U$ completing $u$ to an IT of $G[U\cup\{u\}]$ (hence to an IT of $G$). Since each such IT contains one non-neighbour of $u$ in a fixed $V_j$, there are fewer than $n\cdot cn^{r-2}\le\zeta_1((r-1)n)^{r-1}$ of them. The removal lemma, applied to the complement of $G_u$ padded with isolated vertices to $(r-1)n$ vertices, gives a set $E_u$ of at most $\frac{\gamma^2}4n^2$ cross pairs inside $V(G_u)$ with $G_u+E_u$ IT-free. Let $B_u=\{v:\deg_{E_u}(v)>\gamma n\}$ (so $|B_u|<\gamma n$) and $E_{\mathrm{add}}(u)=E_u[V(G_u)\setminus B_u]\cup(\{u\}\times B_u)$, a set of cross pairs of maximum degree at most $\gamma n$. Then $G[U\cup\{u\}]+E_{\mathrm{add}}(u)$ is IT-free: an IT avoiding $u$ lies in $G[U]$, and an IT $\{u\}\cup T'$ has $T'$ an IT of $G_u$, which meets $B_u$ or uses an edge of $E_u[V(G_u)\setminus B_u]$. By Claim~\ref{cl:clean}, $G[U\cup\{u\}]$ is IT-free.
+
+\emph{Stage 3.} Let $E_{\mathrm{Bad}}$ be all cross pairs of $G$ inside $\mathrm{Bad}$; its maximum degree is less than $\gamma n$. An IT of $G+E_{\mathrm{Bad}}$ meets $\mathrm{Bad}$ in at most one vertex, so it is excluded by Stage 1 or Stage 2. Claim~\ref{cl:clean} with $W=V(G)$ shows that $G$ is IT-free, contradicting the threshold theorem since $\Delta(G)<Dn\le\lceil Dn\rceil$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Apply Theorem~\ref{thm:red}(2) with $D=\frac{r-1}{2r-4}$; its hypothesis is Theorem~\ref{thm:pp}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:fr}]
+\emph{Lower bound.} Let $n\ge\frac43n_0(r)$ and let $G\in\cG_r(n)$ have $\Delta(G)\le\lceil Dn\rceil-k$. Since $(2r-4)Dn\in\mathbb Z$, we have $\lceil Dn\rceil-Dn\le\frac{2r-5}{2r-4}$. Thus $\Delta(G)\le Dn-\tau$ with $\tau=k-(\lceil Dn\rceil-Dn)\ge\frac{k}{2r-4}>0$, and $\tau\le Dn$. Theorem~\ref{thm:red}(1) gives at least $c''k^2n^{r-2}$ ITs with $c''=\frac{c(3/4)^{r-2}}{8D(r-1)^2(2r-4)^2}$.
+
+\emph{Upper bound.} The construction is the Szab\'o--Tardos extremal graph~\cite{ST2006} on two halves of $2t$ classes, with the last class used to glue the two leftover sets through a small core. Let $\Delta=\lceil Dn\rceil-k$ and $m=tn-(2t-1)\Delta$. Writing $\lceil Dn\rceil=\frac{tn+a}{2t-1}$ with $0\le a\le2t-2$ gives $m=(2t-1)k-a\in[1,(r-2)k]$. For $n\ge2r^2k$ we have $2\Delta>n$, $(t-1)n>(2t-3)\Delta$ and $\lceil n/2\rceil+m\le\Delta$.
+
+On $V_1,\dots,V_t$ split $V_i=A_i\sqcup B'_{i+1}$ ($i<t$) with $|A_i|=\Delta$, and $V_t=B_1\sqcup B''_2\sqcup\dots\sqcup B''_t$ with $|B_1|=\Delta$, $|B''_i|=2\Delta-n$ ($2\le i\le t-1$), $|B''_t|=(t-1)n-(2t-3)\Delta$. Then $B_i=B'_i\sqcup B''_i$ has size $\Delta$ for $2\le i\le t-1$, each pair $(A_i,B_i)$ lies in disjoint classes, and $B_*=B'_t\sqcup B''_t\subseteq V_{t-1}\cup V_t$ has size $\Delta+m$. Mirror this on $V_{t+1},\dots,V_{2t}$, obtaining pairs $(A_i^R,B_i^R)$ and a leftover set $A_*\subseteq V_{2t-1}\cup V_{2t}$ of size $\Delta+m$. Split $A_*=A^0_*\sqcup A_0$ and $B_*=B^0_*\sqcup B_0$ with $|A_0|=|B_0|=m$, and $V_{2t+1}=Z_1\sqcup Z_2$ with $|Z_1|=\lfloor n/2\rfloor$. Let $G$ be the union of the complete bipartite graphs
+\[
+K(A_i,B_i),\ K(A^R_i,B^R_i)\ (i<t),\quad K(Z_1,A^0_*),\ K(Z_2,B^0_*),\ K(A_0,B^0_*),\ K(B_0,A^0_*).
+\]
+All degrees are at most $\max\{\Delta,\lceil n/2\rceil+m\}=\Delta$. Let $T$ be an IT. If $T\cap B_*=\emptyset$, then $T\cap V_{t-1}\in A_{t-1}$, which blocks $B_{t-1}$, forcing $T\cap V_{t-2}\in A_{t-2}$, and so on down to $A_1$; then all of $V_t=B_1\sqcup B''_2\sqcup\dots\sqcup B''_t$ is blocked or lies in $B_*$, which is impossible. So $T$ meets $B_*$ and, symmetrically, $A_*$. If $T$ meets $Z_1$, then $T\cap A_*\subseteq A_0$, which blocks $B^0_*$, so $T\cap B_*\subseteq B_0$; the case $Z_2$ is symmetric. Hence $T$ contains a vertex of $A_0$ and a vertex of $B_0$, which lie in different halves, and so $G$ has at most $m^2n^{r-2}\le(r-2)^2k^2n^{r-2}$ ITs.
+\end{proof}
+
+\section*{Verification and Acknowledgments}
+The language model Claude Opus 5.5 did the heavy lifting on both the proof and the prose; the author claims no mastery of the subject. Standalone verification scripts are archived at \url{https://doi.org/10.5281/zenodo.24963029}.
+
+\begin{thebibliography}{DLZ25}
+
+\bibitem[BES75]{BES1975}
+B.~Bollob\'as, P.~Erd\H{o}s, and E.~Szemer\'edi,
+On complete subgraphs of $r$-chromatic graphs,
+\emph{Discrete Math.} \textbf{13} (1975), no.~2, 97--107.
+
+\bibitem[DI26]{DI2026}
+F.~Di~Braccio and F.~Illingworth,
+The Zarankiewicz problem on tripartite graphs,
+\emph{J. Lond. Math. Soc. (2)} \textbf{114} (2026), no.~1, e70621; arXiv:2412.03505.
+
+\bibitem[DLZ25]{DLZ2025}
+T.~Dai, W.~Liu, and X.~Zhang,
+Independent transversal blow-up of graphs,
+preprint, 2025, arXiv:2502.19682.
+
+\bibitem[Erd64]{E1964}
+P.~Erd\H{o}s,
+On extremal problems of graphs and generalized graphs,
+\emph{Israel J. Math.} \textbf{2} (1964), 183--190.
+
+\bibitem[Erd72]{E1972}
+P.~Erd\H{o}s,
+Unsolved problems,
+in \emph{Proceedings of the Conference on Combinatorial Mathematics (Oxford, 1972)},
+Inst. Math. Appl., Southend-on-Sea, 1972, 351--363.
+
+\bibitem[EFR86]{EFR1986}
+P.~Erd\H{o}s, P.~Frankl, and V.~R\"odl,
+The asymptotic number of graphs not containing a fixed subgraph and a problem for hypergraphs having no exponent,
+\emph{Graphs Combin.} \textbf{2} (1986), no.~2, 113--121.
+
+\bibitem[F\"ur95]{F1995}
+Z.~F\"uredi,
+Extremal hypergraphs and combinatorial geometry,
+in \emph{Proceedings of the International Congress of Mathematicians (Z\"urich, 1994)}, Vol.~2,
+Birkh\"auser, Basel, 1995, 1343--1352.
+
+\bibitem[HS06]{HS2006}
+P.~E. Haxell and T.~Szab\'o,
+Odd independent transversals are odd,
+\emph{Combin. Probab. Comput.} \textbf{15} (2006), no.~1--2, 193--211.
+
+\bibitem[Jin92]{J1992}
+G.~Jin,
+Complete subgraphs of $r$-partite graphs,
+\emph{Combin. Probab. Comput.} \textbf{1} (1992), no.~3, 241--250.
+
+\bibitem[KST54]{KST1954}
+T.~K\H{o}v\'ari, V.~T. S\'os, and P.~Tur\'an,
+On a problem of K.~Zarankiewicz,
+\emph{Colloq. Math.} \textbf{3} (1954), 50--57.
+
+\bibitem[RS78]{RS1978}
+I.~Z. Ruzsa and E.~Szemer\'edi,
+Triple systems with no six points carrying three triangles,
+in \emph{Combinatorics (Keszthely, 1976)}, Colloq. Math. Soc. J\'anos Bolyai \textbf{18}, North-Holland, 1978, 939--945.
+
+\bibitem[ST06]{ST2006}
+T.~Szab\'o and G.~Tardos,
+Extremal problems for transversals in graphs with bounded degree,
+\emph{Combinatorica} \textbf{26} (2006), no.~3, 333--351.
+
+\bibitem[TZ26]{TZ2026}
+Y.~Tang and Y.~Zhao,
+Number of independent transversals in multipartite graphs,
+\emph{Forum Math. Sigma} \textbf{14} (2026), e157; arXiv:2504.03950.
+
+\end{thebibliography}
+
+\end{document}

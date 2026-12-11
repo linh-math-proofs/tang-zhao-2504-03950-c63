@@ -3,9 +3,9 @@
 **Author:** Linh V. H. Le (ORCID: [0009-0009-4743-5806](https://orcid.org/0009-0009-4743-5806))  
 **Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.24963029](https://doi.org/10.5281/zenodo.24963029)  
 **Source Problem:** [arXiv:2504.03950](https://arxiv.org/abs/2504.03950)  
-**Read:** [Overview](SKETCH.pdf) · [Research Note](NOTE.pdf)
+**Read:** [Overview](OVERVIEW.pdf) · [Research Note](RESEARCH_NOTE.pdf)
 
-We prove Conjecture 6.3 of Tang and Zhao (*Forum of Mathematics, Sigma* 14 (2026), e157): for every odd $r \ge 5$ and every $s \ge 2$, every balanced $r$-partite graph $G \in \mathcal{G}_r(n)$ ($n \ge n_0$) with $\Delta(G) \le \frac{r-1}{2r-4}n - C n^{1-1/s}$ contains an $s$-blowup of an independent transversal. As a byproduct, we establish $f_r(n, t) = \Omega(t^2 n^{r-2})$ for all odd $r \ge 5$ and $1 \le t \le \Delta_r(n)$, and in particular $f_r(n, 1) = \Omega(n^{r-2})$.
+We prove Conjecture 6.3 of Tang and Zhao (Forum of Mathematics, Sigma 14 (2026), e157): for every odd r ≥ 5 and every s ≥ 2 there is C = C(r, s) such that, for all large n, every r-partite graph with parts of size n and maximum degree at most (r − 1)n/(2r − 4) − C·n^(1 − 1/s) contains an independent set with exactly s vertices in every part. The heart of the argument is a supersaturation statement at the odd threshold: every such graph with maximum degree below (r − 1)n/(2r − 4) has a non-adjacent pair from distinct parts lying in Ω(n^(r − 2)) independent transversals. To prove it we show that in any independent-transversal-free r-partite graph slightly below the threshold, every critical edge lies in Ω(n^(r − 2)) independent transversals of the graph with that edge deleted. This combines the Haxell–Szabó induced matching configurations, a Markov bound on random blob replacements using antisymmetric weights, and three applications of the graph removal lemma. As a consequence, the minimum number of independent transversals at maximum degree k below the threshold is Θ(k²·n^(r − 2)) for 1 ≤ k ≤ n/(2r²); in particular f_r(n, 1) = Θ(n^(r − 2)) for every odd r ≥ 5, answering a question left open by Haxell and Szabó.
 
 ## Verification status
 
@@ -29,8 +29,8 @@ python3 scripts/verify_alt.py
 
 | path | what |
 |---|---|
-| [`SKETCH.pdf`](SKETCH.pdf) | Short standalone Overview of the result, obstruction, and proof mechanism |
-| [`NOTE.pdf`](NOTE.pdf) / [`NOTE.tex`](NOTE.tex) | Complete self-contained Research Note (PDF and LaTeX source) |
+| [`OVERVIEW.pdf`](OVERVIEW.pdf) | Short standalone Overview of the result, obstruction, and proof mechanism |
+| [`RESEARCH_NOTE.pdf`](RESEARCH_NOTE.pdf) / [`RESEARCH_NOTE.tex`](RESEARCH_NOTE.tex) | Complete self-contained Research Note (PDF and LaTeX source) |
 | [`scripts/verify_alt.py`](scripts/verify_alt.py) | Independent standalone verification script(s) |
 | [`CITATION.cff`](CITATION.cff), [`LICENSE`](LICENSE) | Citation metadata and Apache-2.0 license |
 
