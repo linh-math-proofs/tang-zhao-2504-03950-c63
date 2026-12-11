@@ -1,12 +1,13 @@
 cff-version: 1.2.0
 message: "If you use this work or its formalization, please cite it as below."
 title: "Independent transversal blowups below the odd Haxell–Szabó threshold"
+version: "1.0.0"
 type: software
 authors:
   - given-names: "Linh V. H."
     family-names: "Le"
     orcid: "https://orcid.org/0009-0009-4743-5806"
-abstract: "We prove Conjecture 6.3 of Tang and Zhao (*Forum of Mathematics, Sigma* 14 (2026), e157): for every odd r ≥ 5 and every s ≥ 2, every balanced r-partite graph G ∈ G_r(n) (n ≥ n_0) with Δ(G) ≤ r-12r-4n - C n^1-1/s contains an s-blowup of an independent transversal. As a byproduct, we establish f_r(n, t) = Ω(t^2 n^r-2) for all odd r ≥ 5 and 1 ≤ t ≤ Δ_r(n), and in particular f_r(n, 1) = Ω(n^r-2)."
+abstract: "We prove Conjecture 6.3 of Tang and Zhao (Forum of Mathematics, Sigma 14 (2026), e157): for every odd r ≥ 5 and every s ≥ 2, every balanced r-partite graph G ∈ G_r(n) (n ≥ n_0) with Δ(G) ≤ (r-1)/(2r-4)n - C n^(1-1/s) contains an s-blowup of an independent transversal. As a byproduct, we establish f_r(n, t) = Ω(t^2 n^(r-2)) for all odd r ≥ 5 and 1 ≤ t ≤ Δ_r(n), and in particular f_r(n, 1) = Ω(n^(r-2))."
 license: "Apache-2.0"
 repository-code: "https://github.com/linh-math-proofs/tang-zhao-2504-03950-c63"
 date-released: "2026-12-11"
@@ -19,7 +20,13 @@ keywords:
   - "mathematics"
 references:
   - type: article
-    title: "Source problem arXiv:2504.03950"
+    title: "Number of independent transversals in multipartite graphs"
+    authors:
+      - given-names: "Yantao"
+        family-names: "Tang"
+      - given-names: "Yi"
+        family-names: "Zhao"
+    year: 2025
     identifiers:
       - type: other
         value: "arXiv:2504.03950"

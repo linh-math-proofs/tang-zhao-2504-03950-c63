@@ -11,13 +11,17 @@ We prove Conjecture 6.3 of Tang and Zhao (*Forum of Mathematics, Sigma* 14 (2026
 
 | check | result |
 |---|---|
-| Independent computational cross-check | [`scripts/verify_alt.py`](scripts/verify_alt.py) |
+| Companion computational sanity check | PASS — [`scripts/verify_alt.py`](scripts/verify_alt.py) (finite/numerical checks accompanying the paper proof, not a formal proof; requires `pip install numpy scipy`). |
 
 ## How to verify
+
+**Prerequisites:**
+- **Python 3.10+:** Install required packages: `pip install numpy scipy`.
 
 ```bash
 git clone https://github.com/linh-math-proofs/tang-zhao-2504-03950-c63
 cd tang-zhao-2504-03950-c63
+python3 -m pip install numpy scipy
 python3 scripts/verify_alt.py
 ```
 
